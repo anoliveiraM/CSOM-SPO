@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SpoSiteAdmins")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+297f4a1356babd13befd7a4bf7e6a4908a4aa3fc")]
 [assembly: System.Reflection.AssemblyProductAttribute("SpoSiteAdmins")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SpoSiteAdmins")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
