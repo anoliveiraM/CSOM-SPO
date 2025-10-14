@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using System.Security.Cryptography.X509Certificates;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using CSOM = Microsoft.SharePoint.Client;
 using Microsoft.SharePoint.Client;
 using Microsoft.Identity.Client;
 
@@ -61,8 +62,8 @@ namespace SpoSiteAdmins
                         args.WebRequestExecutor.RequestHeaders["Authorization"] = $"Bearer {token.AccessToken}";
                     };
 
-                    var site = context.Site;
-                    var siteUsers = site.RootWeb.SiteUsers;
+                    Site site = context.Site;
+                    UserCollection siteUsers = site.RootWeb.SiteUsers;
 
                     context.Load(siteUsers, users => users.Include(
                         u => u.Email,
@@ -73,12 +74,12 @@ namespace SpoSiteAdmins
 
                     await context.ExecuteQueryAsync();
 
-                    var siteAdmins = siteUsers
+                    IEnumerable<string> siteAdmins = siteUsers
                         .Where(u => u.IsSiteAdmin && !string.IsNullOrEmpty(u.Email))
                         .Select(u => u.Email)
                         .ToList();
 
-                    _logger.LogInformation("Site Admins email: {Emails}", string.Join(", ", siteAdmins));
+                    _logger.LogInformation("Site Admins email: {Emails}, Number of Admins {count}", string.Join(", ", siteAdmins), siteAdmins.Count());
 
                 }
             }
